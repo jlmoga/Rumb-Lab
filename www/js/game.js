@@ -146,6 +146,9 @@
 
   var DATA = window.RUMB_DATA || {};
 
+  // indica si loadPrefs() ha trobat un idioma desat a localStorage
+  var hadSavedLang = false;
+
   // ---------- DOM ----------
   var $ = function (id) { return document.getElementById(id); };
   var el = {};
@@ -156,7 +159,7 @@
       var raw = localStorage.getItem('rumblab_prefs');
       if (raw) {
         var p = JSON.parse(raw);
-        if (p.lang && I18N[p.lang]) state.lang = p.lang;
+        if (p.lang && I18N[p.lang]) { state.lang = p.lang; hadSavedLang = true; }
         if (p.cats && typeof p.cats === 'object') state.cats = p.cats;
         if (p.difficulty && DIFFICULTIES[p.difficulty]) state.difficulty = p.difficulty;
       }
@@ -174,6 +177,56 @@
 
   // ---------- I18N HELPERS ----------
   function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || key; }
+
+  // ---------- LANGUAGE RESOLUTION ----------
+  // Mapeja qualsevol codi d'idioma (BCP-47 com "ca", "es-ES", "en-US"
+  // o la clau interna "cat") a una clau suportada, o null si no es reconeix.
+  function normalizeLang(raw) {
+    if (raw == null) return null;
+    var s = String(raw).toLowerCase().trim();
+    if (!s) return null;
+    var primary = s.split(/[-_]/)[0];
+    if (primary === 'ca' || primary === 'cat') return 'cat';
+    if (primary === 'es' || primary === 'cas' || primary === 'spa') return 'es';
+    if (primary === 'en' || primary === 'eng') return 'en';
+    return null;
+  }
+
+  // Llegeix el codi d'idioma cru del paràmetre d'URL (?lang= / ?lng= / ?locale=).
+  // Retorna la cadena tal com ve, o null si no hi és.
+  function langParamFromURL() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get('lang');
+      if (raw == null) raw = params.get('lng');
+      if (raw == null) raw = params.get('locale');
+      return raw;
+    } catch (e) { return null; }
+  }
+
+  // Primer idioma suportat entre les preferències del navegador, o null.
+  function browserLang() {
+    var list = [];
+    if (navigator.languages && navigator.languages.length) list = navigator.languages;
+    else if (navigator.language) list = [navigator.language];
+    for (var i = 0; i < list.length; i++) {
+      var n = normalizeLang(list[i]);
+      if (n) return n;
+    }
+    return null;
+  }
+
+  // Resol l'idioma inicial segons la prioritat acordada:
+  // 1) Paràmetre d'URL: si es passa, mana. Reconegut → s'usa; no reconegut → anglès.
+  // 2) Sense paràmetre: preferència desada > idioma del navegador > anglès.
+  function resolveInitialLang() {
+    var urlRaw = langParamFromURL();
+    if (urlRaw != null && String(urlRaw).trim() !== '') {
+      return normalizeLang(urlRaw) || 'en';
+    }
+    if (hadSavedLang) return state.lang;   // elecció manual d'una sessió anterior
+    return browserLang() || 'en';
+  }
 
   function applyI18n() {
     var dict = I18N[state.lang];
@@ -638,6 +691,8 @@
   function init() {
     cacheDom();
     loadPrefs();
+    state.lang = resolveInitialLang();
+    savePrefs();   // recorda l'idioma resolt per a càrregues posteriors sense paràmetre
     bindEvents();
     applyI18n();
     renderCatList();
