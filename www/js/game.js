@@ -186,7 +186,7 @@
     var s = String(raw).toLowerCase().trim();
     if (!s) return null;
     var primary = s.split(/[-_]/)[0];
-    if (primary === 'ca' || primary === 'cat') return 'cat';
+    if (primary === 'ca' || primary === 'cat' || primary === 'val') return 'cat';
     if (primary === 'es' || primary === 'cas' || primary === 'spa') return 'es';
     if (primary === 'en' || primary === 'eng') return 'en';
     return null;
@@ -692,6 +692,13 @@
     cacheDom();
     loadPrefs();
     state.lang = resolveInitialLang();
+    console.log('[Rumb Lab] Lang resolution details:', {
+      resolved: state.lang,
+      hadSavedLang: hadSavedLang,
+      browserLang: browserLang(),
+      navigatorLanguages: navigator.languages,
+      navigatorLanguage: navigator.language
+    });
     savePrefs();   // recorda l'idioma resolt per a càrregues posteriors sense paràmetre
     bindEvents();
     applyI18n();
