@@ -26,7 +26,7 @@ Dins de la carpeta del projecte, pots triar una d'aquestes dues opcions:
 
 La base de dades amb les targetes i els micro-aprenentatges (feedbacks) es gestiona en un full de càlcul de Microsoft Excel per a una edició visual i col·laborativa més senzilla.
 
-- **Arxiu de dades editable**: [www/bd/Rumb Lab.xlsx](file:///z:/Projectes%20Antigravity/Rumb%20Lab/www/bd/Rumb%20Lab.xlsx) (conté pestanyes per a cada idioma `CAT`, `ES`, `EN` i categories).
+- **Arxiu de dades editable**: [bd/Rumb Lab.xlsx](file:///z:/Projectes%20Antigravity/Rumb%20Lab/bd/Rumb%20Lab.xlsx) (conté pestanyes per a cada idioma `CAT`, `ES`, `EN` i categories).
 - **Arxiu de dades de l'App**: [www/data.js](file:///z:/Projectes%20Antigravity/Rumb%20Lab/www/data.js) (llegit directament pel joc al navegador).
 
 ### Com compilar la base de dades si fas canvis a l'Excel:
@@ -48,9 +48,9 @@ npm run build-db
 El projecte ha estat dissenyat per ser extremadament lleuger, net i fàcil de desplegar com a aplicació estàtica (sense dependències complexes de framework en producció):
 
 ```text
+├── bd/
+│   └── Rumb Lab.xlsx        # Full de càlcul de gestió de targetes/dades
 ├── www/
-│   ├── bd/
-│   │   └── Rumb Lab.xlsx    # Full de càlcul de gestió de targetes/dades
 │   ├── css/
 │   │   └── style.css        # Disseny visual del joc
 │   ├── img/                 # Logotips i recursos gràfics

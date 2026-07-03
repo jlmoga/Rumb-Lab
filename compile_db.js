@@ -1,7 +1,7 @@
 const fs = require('fs');
 const XLSX = require('xlsx');
 
-const workbook = XLSX.readFile('www/bd/Rumb Lab.xlsx');
+const workbook = XLSX.readFile('bd/Rumb Lab.xlsx');
 
 const langMap = {
   'CAT': 'cat',
