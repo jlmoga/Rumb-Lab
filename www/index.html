@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Rumb Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <a class="logo-link" href="https://www.calaixagil.com/Rumb">
+        <img class="logo-main" src="img/logo2.jpg" alt="Rumb Lab">
+      </a>
+      <button id="btn-config" class="gear" aria-label="Configuració" title="Configuració">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- MAIN -->
+    <main class="app-main">
+
+      <!-- START SCREEN -->
+      <section id="screen-start" class="screen is-active">
+        <div class="start-inner">
+          <h1 class="start-title" data-i18n="startTitle">Rumb Lab</h1>
+          <p class="start-tagline" data-i18n="startTagline"></p>
+          <div class="rules-grid">
+            <div class="rule">
+              <span class="rule-ico left">⬅️</span>
+              <div><strong data-i18n="ruleLeftTitle"></strong><span data-i18n="ruleLeftDesc"></span></div>
+            </div>
+            <div class="rule">
+              <span class="rule-ico right">➡️</span>
+              <div><strong data-i18n="ruleRightTitle"></strong><span data-i18n="ruleRightDesc"></span></div>
+            </div>
+          </div>
+          <p class="start-meta" data-i18n="startMeta"></p>
+          <button id="btn-start" class="btn btn-primary" data-i18n="btnStart"></button>
+          <p id="start-warning" class="start-warning" data-i18n="noCats" hidden></p>
+        </div>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section id="screen-game" class="screen">
+        <div class="hud">
+          <div class="hud-item hud-timer">
+            <span class="hud-label" data-i18n="hudTime"></span>
+            <span id="hud-time" class="hud-value">0:45</span>
+          </div>
+          <div class="hud-item hud-progress">
+            <span class="hud-label" data-i18n="hudCards"></span>
+            <span id="hud-progress" class="hud-value">0/15</span>
+          </div>
+          <div class="hud-item hud-score">
+            <span class="hud-label" data-i18n="hudScore"></span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+        </div>
+        <div class="timebar-wrap"><div id="timebar" class="timebar"></div></div>
+
+        <div id="deck" class="deck">
+          <!-- cards injected here -->
+          <div class="swipe-hint swipe-hint-left"><span>✗</span><em data-i18n="avoid"></em></div>
+          <div class="swipe-hint swipe-hint-right"><span>✓</span><em data-i18n="include"></em></div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-left" class="action-btn action-left" aria-label="Evitar">
+            <span class="action-arrow">✗</span>
+            <span class="action-text" data-i18n="avoid"></span>
+          </button>
+          <button id="btn-right" class="action-btn action-right" aria-label="Incloure">
+            <span class="action-arrow">✓</span>
+            <span class="action-text" data-i18n="include"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- END SCREEN -->
+      <section id="screen-end" class="screen">
+        <div class="end-inner">
+          <div id="end-rank-badge" class="rank-badge">🏆</div>
+          <h2 id="end-rank" class="end-rank"></h2>
+          <div class="end-score-wrap">
+            <span id="end-score" class="end-score">0</span>
+            <span class="end-score-label" data-i18n="points"></span>
+          </div>
+          <div class="end-stats">
+            <div class="end-stat"><span id="end-hits" class="end-stat-val">0</span><span class="end-stat-lbl" data-i18n="hits"></span></div>
+            <div class="end-stat"><span id="end-errors" class="end-stat-val">0</span><span class="end-stat-lbl" data-i18n="errors"></span></div>
+            <div class="end-stat"><span id="end-played" class="end-stat-val">0</span><span class="end-stat-lbl" data-i18n="played"></span></div>
+          </div>
+          <p class="end-tip" data-i18n="endTip"></p>
+          <button id="btn-replay" class="btn btn-primary" data-i18n="btnReplay"></button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span class="footer-text" data-i18n="footerText"></span>
+      <a class="footer-link" href="https://www.calaixagil.com" target="_blank" rel="noopener noreferrer">
+        <img class="logo-footer" src="img/logo_calaixagil.png" alt="Calaix Àgil">
+      </a>
+    </footer>
+
+    <!-- FEEDBACK OVERLAY (error) -->
+    <div id="feedback" class="feedback">
+      <div class="feedback-card">
+        <div class="feedback-head">
+          <span class="feedback-x">✗</span>
+          <span data-i18n="fbWrong"></span>
+        </div>
+        <p id="feedback-concept" class="feedback-concept"></p>
+        <p id="feedback-correct" class="feedback-correct"></p>
+        <p id="feedback-text" class="feedback-text"></p>
+        <button id="btn-continue" class="btn btn-primary" data-i18n="btnContinue"></button>
+      </div>
+    </div>
+
+    <!-- LOADER (selecció de targetes) -->
+    <div id="loader" class="loader">
+      <div class="loader-cards">
+        <span></span><span></span><span></span><span class="lc-top"></span>
+      </div>
+      <p id="loader-text" class="loader-text"></p>
+    </div>
+
+    <!-- CONFIG PANEL -->
+    <div id="config-backdrop" class="config-backdrop"></div>
+    <aside id="config-panel" class="config-panel" aria-hidden="true">
+      <div class="config-head">
+        <h3 data-i18n="configTitle"></h3>
+        <button id="btn-config-close" class="config-close" aria-label="Tancar">✕</button>
+      </div>
+
+      <div class="config-section">
+        <h4 data-i18n="configLang"></h4>
+        <div class="lang-row" id="lang-row">
+          <button class="lang-btn" data-lang="cat">CAT</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h4 data-i18n="configLevel"></h4>
+        <div class="level-row" id="level-row">
+          <button class="level-btn" data-level="easy"><span class="lvl-name" data-i18n="levelEasy"></span><span class="lvl-time">1:30</span></button>
+          <button class="level-btn" data-level="standard"><span class="lvl-name" data-i18n="levelStandard"></span><span class="lvl-time">1:00</span></button>
+          <button class="level-btn" data-level="hard"><span class="lvl-name" data-i18n="levelHard"></span><span class="lvl-time">0:45</span></button>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h4 data-i18n="configCats"></h4>
+        <div id="cat-list" class="cat-list"><!-- checkboxes injected --></div>
+      </div>
+
+      <button id="btn-config-apply" class="btn btn-primary btn-block" data-i18n="btnApply"></button>
+    </aside>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
