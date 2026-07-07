@@ -12,13 +12,13 @@
 
   // ---------- CATEGORIES ----------
   var CATEGORIES = [
-    { key: 'transversal',   emoji: '🌐' },
-    { key: 'comptabilitat', emoji: '📊' },
-    { key: 'tecnologia',    emoji: '💻' },
-    { key: 'vendes',        emoji: '📈' },
-    { key: 'riscos',        emoji: '⚠️' },
-    { key: 'productivitat', emoji: '⏱️' },
-    { key: 'cerca',         emoji: '🎯' }
+    { key: 'transversal',   icon: 'public' },
+    { key: 'comptabilitat', icon: 'bar_chart' },
+    { key: 'tecnologia',    icon: 'laptop' },
+    { key: 'vendes',        icon: 'trending_up' },
+    { key: 'riscos',        icon: 'warning' },
+    { key: 'productivitat', icon: 'timer' },
+    { key: 'cerca',         icon: 'track_changes' }
   ];
 
   // ---------- I18N ----------
@@ -266,7 +266,7 @@
       item.setAttribute('role', 'button');
       item.innerHTML =
         '<span class="cat-check">' + (checked ? '✓' : '') + '</span>' +
-        '<span class="cat-emoji">' + c.emoji + '</span>' +
+        '<span class="cat-icon material-symbols-outlined">' + c.icon + '</span>' +
         '<span class="cat-name">' + t('cats')[c.key] + '</span>';
       item.addEventListener('click', function () {
         state.cats[c.key] = !state.cats[c.key];
@@ -307,7 +307,7 @@
       if (!state.cats[c.key]) return;
       var cards = langData[c.key] || [];
       cards.forEach(function (card) {
-        pool.push({ c: card.c, i: card.i, f: card.f, cat: c.key, emoji: c.emoji });
+        pool.push({ c: card.c, i: card.i, f: card.f, cat: c.key, icon: c.icon });
       });
     });
     shuffle(pool);
@@ -333,7 +333,7 @@
   // ---------- CARD RENDERING ----------
   function cardHTML(card) {
     return '' +
-      '<span class="card-chip"><span class="chip-emoji">' + card.emoji + '</span>' + t('cats')[card.cat] + '</span>' +
+      '<span class="card-chip"><span class="chip-icon material-symbols-outlined">' + card.icon + '</span>' + t('cats')[card.cat] + '</span>' +
       '<div class="card-concept">' + escapeHTML(card.c) + '</div>' +
       '<div class="card-foot"><span class="foot-left">← ' + t('avoid') + '</span><span class="foot-right">' + t('include') + ' →</span></div>' +
       '<div class="card-stamp stamp-avoid">' + t('avoid') + '</div>' +

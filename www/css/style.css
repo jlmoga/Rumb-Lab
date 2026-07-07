@@ -137,7 +137,7 @@ body{
   color:var(--ink-soft);
   background:#f2f4f8; border-radius:99px; padding:6px 13px;
 }
-.card-chip .chip-emoji{ font-size:15px; }
+.card-chip .chip-icon{ font-size:18px; }
 .card-concept{
   flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
   font-size:clamp(22px,5.5vw,30px); font-weight:800; line-height:1.25;
@@ -348,7 +348,8 @@ body{
   display:grid; place-items:center; color:#fff; font-size:13px; font-weight:900; transition:.15s;
 }
 .cat-item.is-checked .cat-check{ background:var(--accent); border-color:var(--accent); }
-.cat-emoji{ font-size:18px; }
+.cat-icon{ font-size:22px; color:var(--ink-soft); transition:color .15s; }
+.cat-item.is-checked .cat-icon{ color:var(--accent); }
 .cat-name{ font-size:13.5px; font-weight:600; line-height:1.25; flex:1; }
 
 /* ---------- ANIMATIONS ---------- */
