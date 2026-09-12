@@ -744,13 +744,6 @@
     cacheDom();
     loadPrefs();
     state.lang = resolveInitialLang();
-    console.log('[Rumb Lab] Lang resolution details:', {
-      resolved: state.lang,
-      hadSavedLang: hadSavedLang,
-      browserLang: browserLang(),
-      navigatorLanguages: navigator.languages,
-      navigatorLanguage: navigator.language
-    });
     savePrefs();   // recorda l'idioma resolt per a càrregues posteriors sense paràmetre
     bindEvents();
     applyI18n();
