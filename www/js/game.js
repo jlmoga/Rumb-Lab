@@ -46,6 +46,10 @@
       loaderText: 'Seleccionant aleatòriament <b>{n}</b> targetes de les <b>{avail}</b> disponibles…',
       btnApply: 'Aplicar',
       footerText: 'Un laboratori de',
+      dbCardsLbl: 'Targetes al banc',
+      dbCatsLbl: 'Categories',
+      dbSelLbl: 'Actives',
+      catCountCards: '{n} targetes',
       cats: {
         transversal:'Transversal',
         comptabilitat:'Comptabilitat, finances i administració',
@@ -80,6 +84,10 @@
       loaderText: 'Seleccionando aleatoriamente <b>{n}</b> tarjetas de las <b>{avail}</b> disponibles…',
       btnApply: 'Aplicar',
       footerText: 'Un laboratorio de',
+      dbCardsLbl: 'Tarjetas en banco',
+      dbCatsLbl: 'Categorías',
+      dbSelLbl: 'Activas',
+      catCountCards: '{n} tarjetas',
       cats: {
         transversal:'Transversal',
         comptabilitat:'Contabilidad, finanzas y administración',
@@ -114,6 +122,10 @@
       loaderText: 'Randomly selecting <b>{n}</b> cards from the <b>{avail}</b> available…',
       btnApply: 'Apply',
       footerText: 'A lab by',
+      dbCardsLbl: 'Cards in bank',
+      dbCatsLbl: 'Categories',
+      dbSelLbl: 'Active',
+      catCountCards: '{n} cards',
       cats: {
         transversal:'Transversal',
         comptabilitat:'Accounting, finance and administration',
@@ -148,6 +160,16 @@
 
   // indica si loadPrefs() ha trobat un idioma desat a localStorage
   var hadSavedLang = false;
+
+  function isFirstTimeInSession() {
+    try {
+      if (!sessionStorage.getItem('rumblab_config_shown')) {
+        sessionStorage.setItem('rumblab_config_shown', 'true');
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
 
   // ---------- DOM ----------
   var $ = function (id) { return document.getElementById(id); };
@@ -237,6 +259,28 @@
       if (dict[k] != null) nodes[i].textContent = dict[k];
     }
     updateStartMeta();
+    updateStartStats();
+  }
+
+  function totalDatabaseCards() {
+    var total = 0;
+    var langData = DATA[state.lang] || {};
+    CATEGORIES.forEach(function (c) {
+      total += (langData[c.key] || []).length;
+    });
+    return total;
+  }
+
+  function catCardCount(catKey) {
+    var langData = DATA[state.lang] || {};
+    return (langData[catKey] || []).length;
+  }
+
+  function updateStartStats() {
+    if (!el.dbCardsVal) return;
+    el.dbCardsVal.textContent = totalDatabaseCards();
+    el.dbCatsVal.textContent = CATEGORIES.length;
+    el.dbSelVal.textContent = selectedCount() + '/' + CATEGORIES.length;
   }
 
   // refresca la línia d'inici amb el temps del nivell triat
@@ -261,17 +305,21 @@
     wrap.innerHTML = '';
     CATEGORIES.forEach(function (c) {
       var checked = !!state.cats[c.key];
+      var count = catCardCount(c.key);
+      var countStr = t('catCountCards').replace('{n}', count);
       var item = document.createElement('div');
       item.className = 'cat-item' + (checked ? ' is-checked' : '');
       item.setAttribute('role', 'button');
       item.innerHTML =
         '<span class="cat-check">' + (checked ? '✓' : '') + '</span>' +
         '<span class="cat-icon material-symbols-outlined">' + c.icon + '</span>' +
-        '<span class="cat-name">' + t('cats')[c.key] + '</span>';
+        '<span class="cat-name">' + t('cats')[c.key] + '</span>' +
+        '<span class="cat-count">' + countStr + '</span>';
       item.addEventListener('click', function () {
         state.cats[c.key] = !state.cats[c.key];
         item.classList.toggle('is-checked', state.cats[c.key]);
         item.querySelector('.cat-check').textContent = state.cats[c.key] ? '✓' : '';
+        updateStartStats();
       });
       wrap.appendChild(item);
     });
@@ -607,6 +655,7 @@
     savePrefs();
     applyI18n();
     renderCatList();
+    updateStartStats();
     // actualitza avís d'inici si cal
     if (selectedCount() > 0) el.startWarning.hidden = true;
     closeConfig();
@@ -643,6 +692,9 @@
     el.endHits = $('end-hits');
     el.endErrors = $('end-errors');
     el.endPlayed = $('end-played');
+    el.dbCardsVal = $('start-db-cards');
+    el.dbCatsVal = $('start-db-cats');
+    el.dbSelVal = $('start-db-sel');
   }
 
   function bindEvents() {
@@ -706,6 +758,10 @@
     syncLangButtons();
     syncLevelButtons();
     showScreen('start');
+
+    if (isFirstTimeInSession()) {
+      openConfig();
+    }
   }
 
   if (document.readyState === 'loading') {

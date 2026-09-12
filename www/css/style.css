@@ -87,6 +87,17 @@ body{
 .start-meta{ font-size:13px; color:var(--ink-soft); }
 .start-warning{ color:var(--red); font-size:13px; font-weight:600; }
 
+/* ---------- DB STATS ---------- */
+.db-stats{
+  display:flex; align-items:center; justify-style:space-around; justify-content:space-around;
+  background:#f7f9fc; border:1px solid var(--line); border-radius:16px;
+  padding:10px 14px; margin:2px 0;
+}
+.db-stat-item{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+.db-stat-val{ font-size:18px; font-weight:800; color:var(--accent); }
+.db-stat-lbl{ font-size:11px; color:var(--ink-soft); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+.db-stat-divider{ width:1px; height:24px; background:var(--line); }
+
 /* ---------- HUD ---------- */
 .hud{
   flex:0 0 auto;
@@ -351,6 +362,12 @@ body{
 .cat-icon{ font-size:22px; color:var(--ink-soft); transition:color .15s; }
 .cat-item.is-checked .cat-icon{ color:var(--accent); }
 .cat-name{ font-size:13.5px; font-weight:600; line-height:1.25; flex:1; }
+.cat-count{
+  font-size:11px; font-weight:700; color:var(--ink-soft);
+  background:#f2f4f8; padding:3px 8px; border-radius:99px;
+  white-space:nowrap; margin-left:6px; flex:0 0 auto; transition:.15s;
+}
+.cat-item.is-checked .cat-count{ background:#e1ebff; color:var(--accent); }
 
 /* ---------- ANIMATIONS ---------- */
 @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
